@@ -4,6 +4,50 @@ const minute = 60_000;
 const requestsByIp = new Map();
 let currentWindow = 0;
 
+const emailEntities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+
+function escapeEmailText(text) {
+  return text.replace(/[&<>"']/g, (character) => emailEntities[character]);
+}
+
+function formatAspirationEmail({ title, idea, category }) {
+  const topic = category || 'Tanpa kategori';
+  return {
+    text: `Garuda × MPK\nNotifikasi Student Voice\n\nJudul: ${title}\nKategori: ${topic}\n\n${idea}`,
+    html: `<!doctype html>
+<html lang="id">
+  <body style="margin:0;background-color:#f6f4ef;color:#262723;font-family:Arial,sans-serif">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#f6f4ef">
+      <tr><td align="center" style="padding:24px 12px">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#ffffff" style="max-width:600px;border:1px solid #ded9d0">
+          <tr><td bgcolor="#781f25" style="padding:20px 24px;color:#ffffff">
+            <table role="presentation" cellspacing="0" cellpadding="0">
+              <tr>
+                <td width="58" valign="middle">
+                  <img src="https://student-voice-garuda-prototype.vercel.app/assets/logo-garuda.png" alt="" width="44" height="30" style="display:block;background-color:#ffffff;padding:3px">
+                </td>
+                <td valign="middle" style="font-family:Arial,sans-serif;color:#ffffff">
+                  <p style="margin:0;font-size:13px;line-height:1.4">Student Voice</p>
+                  <p style="margin:3px 0 0;font-size:21px;line-height:1.3"><strong>Garuda × MPK</strong></p>
+                </td>
+              </tr>
+            </table>
+          </td></tr>
+          <tr><td style="padding:24px;font-family:Arial,sans-serif;overflow-wrap:anywhere">
+            <p style="margin:0 0 8px;color:#59554e;font-size:13px;line-height:1.5">Aspirasi baru</p>
+            <h1 style="margin:0 0 12px;color:#262723;font-size:24px;line-height:1.3">${escapeEmailText(title)}</h1>
+            <p style="margin:0 0 18px;color:#59554e;font-size:14px;line-height:1.5">Kategori: ${escapeEmailText(topic)}</p>
+            <div style="border-top:1px solid #ded9d0;padding-top:18px;color:#262723;font-size:16px;line-height:1.6">${escapeEmailText(idea).replace(/\r\n|\r|\n/g, '<br>')}</div>
+          </td></tr>
+          <tr><td bgcolor="#f6f4ef" style="padding:12px 24px;border-top:1px solid #ded9d0;color:#59554e;font-size:13px;line-height:1.45">Student Voice Garuda · Inisiatif siswa</td></tr>
+        </table>
+      </td></tr>
+    </table>
+  </body>
+</html>`,
+  };
+}
+
 function reply(body, status = 200, headers) {
   return Response.json(body, {
     status,
@@ -90,7 +134,7 @@ export async function POST(request) {
         from: ASPIRATION_FROM?.trim() || 'Student Voice Garuda <onboarding@resend.dev>',
         to: [ASPIRATION_TO.trim()],
         subject: '[Student Voice] Aspirasi baru',
-        text: `Judul: ${title}\nKategori: ${category || 'Tanpa kategori'}\n\n${idea}`,
+        ...formatAspirationEmail({ title, idea, category }),
       }),
       signal: AbortSignal.timeout(8000),
     });
