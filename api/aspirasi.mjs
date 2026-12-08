@@ -11,6 +11,16 @@ function reply(body, status = 200, headers) {
   });
 }
 
+async function logDeliveryError(response) {
+  const detail = await response.json().catch(() => null);
+  const code = typeof detail?.name === 'string' && /^[a-z_]{1,60}$/.test(detail.name)
+    ? detail.name : 'unknown';
+  const message = typeof detail?.message === 'string' ? detail.message : '';
+  const hints = ['idempotency', 'domain', 'api key', 'recipient', 'email address', 'subject', 'sender', 'from', 'text', 'html', 'quota'];
+  const matchedHints = hints.filter((hint) => message.toLowerCase().includes(hint));
+  console.warn('Aspirasi: layanan email menolak kiriman', response.status, code, matchedHints.join(',') || 'no_hint');
+}
+
 function unavailable() {
   return reply({ error: 'Pengiriman aspirasi belum tersedia. Coba lagi nanti.' }, 503);
 }
@@ -72,13 +82,13 @@ export async function POST(request) {
     const email = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${RESEND_API_KEY}`,
+        Authorization: `Bearer ${RESEND_API_KEY.trim()}`,
         'Content-Type': 'application/json',
         'Idempotency-Key': `student-voice/${id}`,
       },
       body: JSON.stringify({
-        from: ASPIRATION_FROM || 'Student Voice Garuda <onboarding@resend.dev>',
-        to: [ASPIRATION_TO],
+        from: ASPIRATION_FROM?.trim() || 'Student Voice Garuda <onboarding@resend.dev>',
+        to: [ASPIRATION_TO.trim()],
         subject: '[Student Voice] Aspirasi baru',
         text: `Judul: ${title}\nKategori: ${category || 'Tanpa kategori'}\n\n${idea}`,
       }),
@@ -88,7 +98,7 @@ export async function POST(request) {
       return reply({ error: 'Pengiriman sedang sibuk. Coba lagi dalam satu menit.' }, 429, { 'Retry-After': '60' });
     }
     if (!email.ok) {
-      console.warn('Aspirasi: layanan email menolak kiriman', email.status);
+      await logDeliveryError(email);
       return unavailable();
     }
     const receipt = await email.json();
