@@ -4,107 +4,104 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Student Voice Garuda</title>
-  <style>
-    :root { color-scheme: light; --red: #ae2330; --ink: #231f20; --paper: #f8f7f4; }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 "Segoe UI", system-ui, sans-serif; }
-    .strip { background: #252124; color: white; font-size: .875rem; }
-    .wrap { width: min(70rem, calc(100% - 2rem)); margin-inline: auto; }
-    .strip .wrap { padding-block: .55rem; }
-    header { background: #fff; border-bottom: 1px solid #ded9d5; }
-    .brand { display: flex; align-items: center; gap: .8rem; padding-block: 1rem; }
-    .brand img { width: 58px; height: auto; }
-    .brand strong { display: block; font-size: 1.35rem; line-height: 1.1; }
-    .brand small { color: #565052; }
-    .accent { color: var(--red); }
-    main.wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; padding-block: clamp(2rem, 6vw, 5rem); }
-    .intro { border-top: 4px solid var(--red); padding-top: 1.2rem; }
-    h1 { font-size: clamp(2.7rem, 5.5vw, 4.7rem); line-height: 1; letter-spacing: -.055em; margin: 0 0 1.2rem; }
-    p { margin: 0 0 1rem; }
-    .intro p { max-width: 32ch; font-size: 1.1rem; color: #51494d; }
-    .panel { background: #fff; border: 1px solid #ded9d5; border-radius: 12px; padding: clamp(1rem, 4vw, 2rem); }
-    h2 { margin: 0 0 .5rem; font-size: 1.5rem; line-height: 1.2; }
-    .hint { color: #565052; font-size: .92rem; }
-    label { display: block; margin-top: 1.15rem; margin-bottom: .35rem; font-weight: 650; }
-    input, textarea, select, button { font: inherit; }
-    input, textarea, select { width: 100%; padding: .7rem .8rem; border: 1px solid #82787c; border-radius: 6px; background: white; color: var(--ink); }
-    textarea { resize: vertical; min-height: 7.5rem; }
-    button { background: var(--red); color: white; border: 1px solid transparent; border-radius: 6px; font-weight: 650; padding: .7rem 1rem; margin-top: 1rem; cursor: pointer; }
-    button:hover { background: #8f1723; }
-    :focus-visible { outline: 3px solid #a1212f; outline-offset: 3px; }
-    footer { border-top: 1px solid #ded9d5; padding-block: 1rem; }
-    @media (max-width: 720px) { main.wrap { grid-template-columns: 1fr; gap: 1.5rem; } }
-  </style>
+  <title>Beranda · Student Voice Garuda</title>
+  <link rel="icon" href="/assets/logo-garuda.png">
+  <link rel="stylesheet" href="/assets/theme.css?v=kolase">
 </head>
 <body>
-  <div class="strip"><div class="wrap">Prototipe independen · Bukan layanan resmi sekolah</div></div>
-  <header>
-    <div class="brand wrap">
-      <img src="logo-garuda.png" alt="Logo Garuda" width="256" height="173">
-      <div><strong>Student Voice<span class="accent">.</span></strong><small>Garuda Belitung Timur</small></div>
+  <a class="skip" href="#main">Lewati ke konten</a>
+  <header class="site-header">
+    <div class="shell header-content">
+      <a class="brand" href="/" aria-label="Student Voice Garuda, beranda">
+        <img src="/assets/logo-garuda.png" width="49" height="33" alt="">
+        <span><strong>Student Voice</strong><small>Garuda Belitung Timur</small></span>
+      </a>
+      <nav class="nav" aria-label="Navigasi utama"><a href="/" aria-current="page">Beranda</a><a href="/aspirasi/">Kirim Aspirasi</a><a href="/kabar/">Kabar MPK</a><a href="/panduan/">Panduan</a></nav>
+      <span class="preview-badge">Versi simulasi</span>
     </div>
   </header>
-  <main class="wrap">
-    <section class="intro" aria-labelledby="title">
-      <h1 id="title">Sampaikan aspirasi siswa<span class="accent">.</span></h1>
-      <p>Usulkan perbaikan untuk kegiatan belajar, kehidupan asrama, fasilitas, atau kegiatan siswa.</p>
-    </section>
-    <section class="panel" aria-label="Simulasi pengiriman aspirasi">
-      <form id="aspiration">
-        <h2>Tulis aspirasimu</h2>
-        <p class="hint" id="demo-note">Gunakan contoh fiktif. Hindari nama, data pribadi, dan pengaduan sensitif.</p>
-        <label for="subject">Judul aspirasi</label>
-        <input id="subject" required maxlength="120" placeholder="Contoh: Tambah jam buka perpustakaan" aria-describedby="demo-note">
-        <label for="category">Kategori <span class="hint">(opsional)</span></label>
-        <select id="category">
-          <option value="">Pilih kategori</option>
-          <option>Akademik</option><option>Asrama</option><option>Fasilitas</option>
-          <option>Konsumsi</option><option>Kegiatan siswa</option><option>Lainnya</option>
-        </select>
-        <label for="idea">Ceritakan usulanmu</label>
-        <p class="hint" id="idea-help">Apa yang perlu diperbaiki dan apa saranmu?</p>
-        <textarea id="idea" required maxlength="1000" aria-describedby="idea-help"></textarea>
-        <button id="send" type="submit" disabled>Coba kirim</button>
-        <noscript><p>Aktifkan JavaScript untuk mencoba simulasi.</p></noscript>
-      </form>
-      <div id="confirmation" hidden>
-        <h2 id="confirmation-title" tabindex="-1">Simulasi selesai</h2>
-        <p>Entri contoh sudah diproses di browser. Isinya tidak dikirim atau disimpan.</p>
-        <button id="restart" type="button">Tulis aspirasi lain</button>
+  <main id="main" class="shell">
+
+    <section class="hero-stage" aria-labelledby="hero-title">
+      <div class="hero shell">
+        <div class="hero-copy">
+          <p class="overline">SMA Unggul Garuda Belitung Timur</p>
+          <h1 id="hero-title">Usulan untuk sekolah dan asrama</h1>
+          <p>Dari jam buka perpustakaan sampai antrean makan. Ceritakan apa yang terjadi dan apa yang kamu usulkan.</p>
+          <div class="hero-actions">
+            <a class="button button-red" href="/aspirasi/">Tulis aspirasi <span class="arrow-glyph" aria-hidden="true"></span></a>
+            <a class="text-link" href="/panduan/">Cara menulis</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <div class="hero-backdrop">
+            <img class="hero-photo-classroom" src="/assets/ruang-kelas.jpg" alt="Siswa duduk berkelompok di ruang kelas" width="1120" height="697" fetchpriority="high">
+            <img class="hero-photo-library" src="/assets/perpustakaan.jpg" alt="Deretan rak buku perpustakaan" width="720" height="422">
+            <img class="hero-photo-sport" src="/assets/olahraga.jpg" alt="Bola basket di dekat ring" width="640" height="417">
+          </div>
+          <figcaption class="hero-credit">Foto ilustrasi kegiatan belajar dan olahraga</figcaption>
+        </figure>
       </div>
     </section>
+    <div class="editorial-grid shell">
+      <section class="topics" aria-labelledby="topics-title">
+        <div class="section-heading">
+          <h2 id="topics-title">Pilih topik</h2>
+        </div>
+        <div class="topic-list">
+      <a class="topic belajar" href="/aspirasi/?kategori=Belajar">
+        <div><strong class="topic-title">Belajar</strong>
+          <p class="topic-description">Kelas, tugas, dan perpustakaan.</p></div>
+        <span class="arrow" aria-hidden="true"><i class="arrow-glyph"></i></span>
+      </a>
+      <a class="topic asrama" href="/aspirasi/?kategori=Asrama">
+        <div><strong class="topic-title">Asrama</strong>
+          <p class="topic-description">Jadwal asrama dan ruang bersama.</p></div>
+        <span class="arrow" aria-hidden="true"><i class="arrow-glyph"></i></span>
+      </a>
+      <a class="topic fasilitas" href="/aspirasi/?kategori=Fasilitas">
+        <div><strong class="topic-title">Fasilitas</strong>
+          <p class="topic-description">Ruang kelas, lapangan, dan alat olahraga.</p></div>
+        <span class="arrow" aria-hidden="true"><i class="arrow-glyph"></i></span>
+      </a>
+      <a class="topic konsumsi" href="/aspirasi/?kategori=Konsumsi">
+        <div><strong class="topic-title">Konsumsi</strong>
+          <p class="topic-description">Menu, porsi, dan antrean makan.</p></div>
+        <span class="arrow" aria-hidden="true"><i class="arrow-glyph"></i></span>
+      </a>
+        </div>
+      </section>
+      <section class="news" aria-labelledby="news-title">
+        <div class="section-heading">
+          <h2 id="news-title">Kabar MPK</h2>
+          <span class="hint">Contoh fiktif</span>
+        </div>
+        <article class="news-row">
+          <span class="photo-slot photo-slot--small backdrop-library" aria-hidden="true"></span>
+          <div>
+            <p class="status status-discussion">Sedang dibahas</p>
+            <h3><a href="/kabar/#perpustakaan">Jam buka perpustakaan</a></h3>
+            <p>Usulan tambah 30 menit setelah kelas.</p>
+          </div>
+        </article>
+        <article class="news-row">
+          <span class="photo-slot photo-slot--small backdrop-sport" aria-hidden="true"></span>
+          <div>
+            <p class="status status-review">Sedang ditinjau</p>
+            <h3><a href="/kabar/#olahraga">Tempat menyimpan alat olahraga</a></h3>
+            <p>Lokasi dekat lapangan sedang dicek.</p>
+          </div>
+        </article>
+        <a class="text-link all-news" href="/kabar/">Lihat semua kabar <span class="arrow-glyph" aria-hidden="true"></span></a>
+      </section>
+    </div>
+
   </main>
-  <footer class="wrap hint">Student Voice · Inisiatif siswa SMA Unggul Garuda Belitung Timur</footer>
-  <script>
-    const form = document.querySelector('#aspiration');
-    const subject = document.querySelector('#subject');
-    const idea = document.querySelector('#idea');
-    const confirmation = document.querySelector('#confirmation');
-
-    for (const field of [subject, idea]) {
-      field.addEventListener('input', () => field.setCustomValidity(''));
-    }
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      for (const field of [subject, idea]) {
-        field.setCustomValidity(field.value.trim() ? '' : 'Isi kolom ini sebelum melanjutkan.');
-      }
-      if (!form.reportValidity()) return;
-
-      form.reset();
-      form.hidden = true;
-      confirmation.hidden = false;
-      document.querySelector('#confirmation-title').focus();
-    });
-
-    document.querySelector('#restart').addEventListener('click', () => {
-      confirmation.hidden = true;
-      form.hidden = false;
-      subject.focus();
-    });
-    document.querySelector('#send').disabled = false;
-  </script>
+  <footer class="site-footer">
+    <div class="shell footer-content">
+      <span><strong>Student Voice Garuda</strong> · Inisiatif siswa</span>
+      <span>Prototipe independen · Bukan layanan resmi sekolah</span>
+    </div>
+  </footer>
 </body>
 </html>

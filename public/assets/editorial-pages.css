@@ -1,0 +1,224 @@
+.submission-layout, .journal-feature {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.submission-intro {
+  --grid-line: #841e241e;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background-color: #efebe2;
+  background-image:
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  border-top: 3px solid var(--red);
+}
+.submission-intro h1 {
+  font: 500 clamp(2.55rem, 5vw, 4.35rem)/.99 "Newsreader", Georgia, serif;
+  letter-spacing: -.027em;
+}
+.submission-intro > p {
+  max-width: 37ch;
+  margin: .7rem 0 0;
+}
+.submission-intro h2, .journal-list h2, .handbook-section h2 {
+  font: 500 clamp(1.55rem, 3vw, 2.05rem)/1.18 "Newsreader", Georgia, serif;
+}
+.submission-layout { gap: clamp(1.25rem, 4vw, 3.4rem); }
+.submission-intro { grid-column: span 5; }
+.submission-intro h2 { margin-top: 1.75rem; }
+.writing-checklist {
+  padding-left: 1.4rem;
+  margin: .7rem 0 1.25rem;
+}
+.writing-checklist li { margin-block: .35rem; padding-left: .15rem; }
+.writing-checklist li::marker { color: var(--deep-red); font-weight: 600; }
+.submission-form {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--ink);
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.submission-form input, .submission-form textarea { border-radius: 3px; }
+.topic-field { min-width: 0; margin: .94rem 0 0; padding: 0; border: 0; }
+.topic-field legend { padding: 0; font-weight: 600; }
+.topic-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .4rem;
+  margin-top: .35rem;
+}
+.topic-options label {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  margin: 0;
+  padding: .45rem .6rem;
+  background: var(--paper);
+  border: 1px solid #aba298;
+  border-radius: 2px;
+  font-size: .87rem;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.topic-options label:has(:checked) { border-color: var(--red); background: #f5e7e4; }
+.topic-options input { width: 1rem; min-height: 0; height: 1rem; flex-shrink: 0; margin: 0; accent-color: var(--red); }
+.topic-options label:has(:focus-visible) { outline: 3px solid var(--red); outline-offset: 2px; }
+.topic-options input:focus-visible { outline: none; }
+
+.journal-masthead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .4rem 1.5rem;
+  margin-top: clamp(1.6rem, 4vw, 3rem);
+  padding-bottom: .85rem;
+  border-bottom: 1px solid #a89b8e;
+}
+.journal-masthead h1, .handbook-intro h1 {
+  font: 500 clamp(2.35rem, 4.3vw, 3.45rem)/1.05 "Newsreader", Georgia, serif;
+  letter-spacing: -.024em;
+}
+.journal-masthead p { margin: 0; color: var(--muted); font-size: .875rem; }
+.journal-feature { align-items: start; margin-block: 1.3rem 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.journal-photo { grid-column: span 7; margin: 0; }
+.journal-photo img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
+.journal-photo figcaption { margin-top: .4rem; color: var(--muted); font-size: .78rem; }
+.journal-story { grid-column: span 5; padding-top: clamp(.4rem, 2vw, 1.5rem); }
+.story-meta {
+  display: flex;
+  gap: .35rem 1rem;
+  flex-wrap: wrap;
+  margin-bottom: .75rem;
+  color: var(--muted);
+  font-size: .8rem;
+}
+.journal-story h2 {
+  max-width: 23ch;
+  font: 500 clamp(1.9rem, 3.4vw, 3.25rem)/1.06 "Newsreader", Georgia, serif;
+  letter-spacing: -.023em;
+}
+.journal-story h2 + p { margin: .6rem 0 .8rem; }
+.story-details { border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+.story-details summary { color: var(--deep-red); }
+.story-details p { margin-bottom: 0; }
+.journal-list { margin-bottom: 3rem; }
+.journal-list h2 { margin-bottom: .65rem; }
+.journal-row { border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
+.journal-row:first-of-type { border-top: 1px solid var(--line); }
+.journal-row summary {
+  display: grid;
+  grid-template-columns: auto minmax(7.5rem, .75fr) minmax(0, 3fr) minmax(8rem, 1fr);
+  gap: .3rem 1rem;
+  align-items: baseline;
+  padding: .8rem .65rem;
+}
+.journal-row summary:hover { background: #efebe2; }
+.journal-row summary::before {
+  content: "";
+  width: .42rem;
+  height: .42rem;
+  border-right: 1.5px solid var(--red);
+  border-bottom: 1.5px solid var(--red);
+  transform: rotate(-45deg);
+}
+.journal-row[open] summary::before { transform: rotate(45deg); }
+.journal-row time, .journal-row summary > span { font-size: .8rem; font-weight: 500; }
+.journal-row time { color: var(--muted); }
+.journal-row > p { margin: 0 .65rem .85rem 2.1rem; }
+.journal-row:target { background: #efebe2; }
+
+.handbook-layout {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr);
+  column-gap: clamp(1.5rem, 5vw, 5rem);
+  margin-block: clamp(1.6rem, 4vw, 3rem) 3rem;
+}
+.handbook-intro {
+  position: relative;
+  isolation: isolate;
+  grid-column: 2;
+  padding: .35rem 0 1.2rem;
+  border-bottom: 1px solid #a89b8e;
+}
+.handbook-intro::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: min(20%, 7.5rem);
+  content: "";
+  background-image: linear-gradient(90deg, #841e2414 1px, transparent 1px),
+    linear-gradient(#841e2414 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: right top;
+  pointer-events: none;
+}
+.handbook-intro p { max-width: 44ch; margin: .65rem 0 0; color: #56534c; }
+.handbook-contents {
+  position: sticky;
+  top: 1.25rem;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: start;
+  border-top: 2px solid var(--deep-red);
+}
+.handbook-contents h2 { padding: .8rem 0 .4rem; font-size: 1rem; }
+.handbook-contents ul { padding: 0; margin: 0; list-style: none; }
+.handbook-contents li { border-bottom: 1px solid var(--line); }
+.handbook-contents a {
+  display: block;
+  padding: .5rem .15rem;
+  font-size: .9rem;
+  text-decoration: none;
+}
+.handbook-contents a:hover { color: var(--deep-red); text-decoration: underline; text-underline-offset: .2em; }
+.handbook-body { grid-column: 2; }
+.handbook-section { padding: 1.5rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
+.handbook-section h2 { margin-bottom: .6rem; }
+.handbook-section p { max-width: 64ch; margin: .55rem 0 0; color: #56534c; }
+.handbook-steps { padding: 0; margin: .6rem 0 .75rem; list-style: none; }
+.handbook-steps li {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  gap: .65rem;
+  padding-block: .65rem;
+}
+.handbook-steps li + li { border-top: 1px solid var(--line); }
+.handbook-steps p { margin-top: .2rem; }
+.step-number {
+  color: var(--deep-red);
+  font: 500 1.9rem/1 "Newsreader", Georgia, serif;
+}
+.handbook-quote {
+  margin: .75rem 0 0;
+  padding: .5rem 0 .55rem 1rem;
+  border-left: 2px solid var(--deep-red);
+}
+.handbook-quote figcaption { color: var(--muted); font-size: .8rem; }
+.handbook-quote strong { display: block; color: var(--ink); font-size: .95rem; }
+.handbook-quote blockquote {
+  max-width: 41ch;
+  margin: .65rem 0 0;
+  font: 500 clamp(1.32rem, 2.55vw, 2.15rem)/1.18 "Newsreader", Georgia, serif;
+}
+.handbook-answer { border-top: 1px solid var(--line); padding: .15rem .35rem; }
+.handbook-answer p { margin: .1rem 0 .75rem; }
+
+@media (max-width: 900px) {
+  .topic-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .submission-layout, .journal-feature { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  .submission-intro, .submission-form, .journal-photo, .journal-story { grid-column: 1 / -1; }
+  .journal-row summary { grid-template-columns: auto minmax(0, 1fr); column-gap: .65rem; }
+  .journal-row summary::before { grid-row: 2; }
+  .journal-row summary > * { grid-column: 2; }
+  .handbook-layout { grid-template-columns: 1fr; gap: .9rem; }
+  .handbook-intro, .handbook-contents, .handbook-body { grid-column: 1; grid-row: auto; }
+  .handbook-contents { position: static; }
+  .handbook-contents ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .7rem; }
+  .handbook-section { padding: 1.15rem 0; }
+}

@@ -1,7 +1,7 @@
 # Student Voice Garuda
 
-Prototipe aspirasi umum siswa SMA Unggul Garuda Belitung Timur. Gunakan contoh fiktif. Formulir berjalan di browser dan tidak mengirim atau menyimpan isinya.
+Prototipe aspirasi umum siswa SMA Unggul Garuda Belitung Timur. Berisi Beranda, Kirim Aspirasi, Kabar MPK, dan Panduan. Gunakan contoh fiktif. Formulir berjalan di browser tanpa mengirim atau menyimpan isi usulan.
 
-Buka `public/index.html` untuk mencoba. Vercel menyajikan direktori `public` tanpa proses build.
+Jalankan `python3 -m http.server 8000 --directory public` dan buka `http://localhost:8000`. Vercel menyajikan direktori `public` tanpa proses build.
 
-Logo berasal dari [portal SMA Unggul Garuda](https://smaunggulgaruda.kemdiktisaintek.go.id/img/logo-sug.png).
+Logo berasal dari [portal SMA Unggul Garuda](https://smaunggulgaruda.kemdiktisaintek.go.id/img/logo-sug.png). Foto kelas, perpustakaan, dan olahraga adalah ilustrasi.
