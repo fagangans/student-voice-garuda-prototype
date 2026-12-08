@@ -18,7 +18,7 @@
         <span><strong>Student Voice</strong><small>Garuda Belitung Timur</small></span>
       </a>
       <nav class="nav" aria-label="Navigasi utama"><a href="/">Beranda</a><a href="/aspirasi/" aria-current="page">Kirim Aspirasi</a><a href="/kabar/">Kabar MPK</a><a href="/panduan/">Panduan</a></nav>
-      <span class="preview-badge">Versi simulasi</span>
+      <span class="preview-badge">Inisiatif siswa</span>
     </div>
   </header>
   <main id="main" class="shell">
@@ -36,8 +36,8 @@
         <a class="text-link" href="/panduan/#contoh">Lihat contoh usulan</a>
       </header>
       <div class="form-surface submission-form">
-        <form id="aspiration" aria-describedby="demo-note">
-          <p class="notice" id="demo-note"><strong>Formulir uji coba.</strong> Pakai contoh fiktif. Isian tidak dikirim ke MPK.</p>
+        <form id="aspiration" aria-describedby="delivery-note">
+          <p class="notice" id="delivery-note">Pengelola Student Voice menerima usulan ini lewat email. Jangan sertakan nama atau data pribadi.</p>
           <label for="subject">Judul aspirasi</label>
           <input id="subject" required maxlength="120" placeholder="Misalnya, tambah jam buka perpustakaan">
           <fieldset class="topic-field">
@@ -56,20 +56,21 @@
           <p class="hint field-hint" id="idea-help">Tulis yang terjadi dan saranmu. Hindari nama dan data pribadi.</p>
           <textarea id="idea" required maxlength="1000" aria-describedby="idea-help" rows="5"></textarea>
           <div class="form-actions">
-            <button type="submit" class="button button-red" id="send" disabled>Coba kirim <span class="arrow-glyph" aria-hidden="true"></span></button>
+            <button type="submit" class="button button-red" id="send" disabled><span id="send-label">Kirim aspirasi</span><span class="arrow-glyph" aria-hidden="true"></span></button>
             <span class="hint" id="character-count" aria-hidden="true">0 / 1000</span>
           </div>
-          <noscript><p>Aktifkan JavaScript untuk mencoba simulasi.</p></noscript>
+          <p id="delivery-status" role="status">Memeriksa layanan pengiriman…</p>
+          <noscript><p>Aktifkan JavaScript agar bisa mengirim aspirasi.</p></noscript>
         </form>
         <section id="confirmation" hidden aria-labelledby="confirmation-title">
           <span class="confirmation-mark" aria-hidden="true">✓</span>
-          <h2 id="confirmation-title" tabindex="-1">Simulasi selesai</h2>
-          <p>Isianmu sudah dihapus dari formulir. MPK tidak menerima kiriman ini.</p>
+          <h2 id="confirmation-title" tabindex="-1">Aspirasi diproses</h2>
+          <p>Layanan email sudah menerima usulanmu untuk diteruskan ke pengelola Student Voice.</p>
           <button type="button" class="button button-red" id="restart">Tulis aspirasi lain</button>
         </section>
       </div>
     </section>
-    <script src="/assets/form.js" defer></script>
+    <script src="/assets/form.js?v=email" defer></script>
 
   </main>
   <footer class="site-footer">
