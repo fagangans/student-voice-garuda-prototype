@@ -37,7 +37,10 @@
       </header>
       <div class="form-surface submission-form">
         <form id="aspiration" aria-describedby="delivery-note">
-          <p class="notice" id="delivery-note">Pengelola Student Voice menerima usulan ini lewat email. Jangan sertakan nama atau data pribadi.</p>
+          <p class="notice" id="delivery-note">Pengelola Student Voice akan menerima usulan dan alamat Gmail yang kamu isi. Gunakan alamatmu sendiri agar pengelola bisa membalas.</p>
+          <label for="sender-email">Alamat Gmail</label>
+          <p class="hint field-hint" id="sender-email-help">Cek kembali alamat @gmail.com untuk menerima balasan.</p>
+          <input id="sender-email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" aria-describedby="sender-email-help" required maxlength="74">
           <label for="subject">Judul aspirasi</label>
           <input id="subject" required maxlength="120" placeholder="Misalnya, tambah jam buka perpustakaan">
           <fieldset class="topic-field">
@@ -70,7 +73,7 @@
         </section>
       </div>
     </section>
-    <script src="/assets/form.js?v=email" defer></script>
+    <script src="/assets/form.js?v=reply" defer></script>
 
   </main>
   <footer class="site-footer">

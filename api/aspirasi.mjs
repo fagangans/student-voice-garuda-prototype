@@ -1,5 +1,6 @@
 const categories = new Set(['', 'Belajar', 'Asrama', 'Fasilitas', 'Konsumsi', 'Kegiatan siswa', 'Lainnya']);
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const gmailAddress = /^[a-z0-9]+(?:\.[a-z0-9]+)*(?:\+[a-z0-9.!#$%&'*+/=?^_`{|}~-]+)?@gmail\.com$/i;
 const minute = 60_000;
 const requestsByIp = new Map();
 let currentWindow = 0;
@@ -10,10 +11,10 @@ function escapeEmailText(text) {
   return text.replace(/[&<>"']/g, (character) => emailEntities[character]);
 }
 
-function formatAspirationEmail({ title, idea, category }) {
+function formatAspirationEmail({ title, idea, category, senderEmail }) {
   const topic = category || 'Tanpa kategori';
   return {
-    text: `Garuda × MPK\nNotifikasi Student Voice\n\nJudul: ${title}\nKategori: ${topic}\n\n${idea}`,
+    text: `Garuda × MPK\nNotifikasi Student Voice\n\nJudul: ${title}\nKategori: ${topic}\nGmail pengirim: ${senderEmail}\n\n${idea}\n\nAlamat Gmail diisi oleh pengirim dan belum diverifikasi.`,
     html: `<!doctype html>
 <html lang="id">
   <body style="margin:0;background-color:#f6f4ef;color:#262723;font-family:Arial,sans-serif">
@@ -36,10 +37,11 @@ function formatAspirationEmail({ title, idea, category }) {
           <tr><td style="padding:24px;font-family:Arial,sans-serif;overflow-wrap:anywhere">
             <p style="margin:0 0 8px;color:#59554e;font-size:13px;line-height:1.5">Aspirasi baru</p>
             <h1 style="margin:0 0 12px;color:#262723;font-size:24px;line-height:1.3">${escapeEmailText(title)}</h1>
-            <p style="margin:0 0 18px;color:#59554e;font-size:14px;line-height:1.5">Kategori: ${escapeEmailText(topic)}</p>
+            <p style="margin:0 0 6px;color:#59554e;font-size:14px;line-height:1.5">Kategori: ${escapeEmailText(topic)}</p>
+            <p style="margin:0 0 18px;color:#59554e;font-size:14px;line-height:1.5">Gmail pengirim: ${escapeEmailText(senderEmail)}</p>
             <div style="border-top:1px solid #ded9d0;padding-top:18px;color:#262723;font-size:16px;line-height:1.6">${escapeEmailText(idea).replace(/\r\n|\r|\n/g, '<br>')}</div>
           </td></tr>
-          <tr><td bgcolor="#f6f4ef" style="padding:12px 24px;border-top:1px solid #ded9d0;color:#59554e;font-size:13px;line-height:1.45">Student Voice Garuda · Inisiatif siswa</td></tr>
+          <tr><td bgcolor="#f6f4ef" style="padding:12px 24px;border-top:1px solid #ded9d0;color:#59554e;font-size:13px;line-height:1.45">Alamat Gmail diisi oleh pengirim dan belum diverifikasi.<br>Student Voice Garuda · Inisiatif siswa</td></tr>
         </table>
       </td></tr>
     </table>
@@ -114,6 +116,10 @@ export async function POST(request) {
     return reply({ error: 'Kiriman tidak bisa dibaca.' }, 400);
   }
 
+  const senderEmail = typeof body?.senderEmail === 'string' ? body.senderEmail.trim() : '';
+  if (senderEmail.length > 74 || !gmailAddress.test(senderEmail)) {
+    return reply({ error: 'Masukkan alamat Gmail yang berakhiran @gmail.com.' }, 400);
+  }
   const title = typeof body?.title === 'string' ? body.title.trim() : '';
   const idea = typeof body?.idea === 'string' ? body.idea.trim() : '';
   const { category, id } = body ?? {};
@@ -134,7 +140,8 @@ export async function POST(request) {
         from: ASPIRATION_FROM?.trim() || 'Student Voice Garuda <onboarding@resend.dev>',
         to: [ASPIRATION_TO.trim()],
         subject: '[Student Voice] Aspirasi baru',
-        ...formatAspirationEmail({ title, idea, category }),
+        reply_to: senderEmail,
+        ...formatAspirationEmail({ title, idea, category, senderEmail }),
       }),
       signal: AbortSignal.timeout(8000),
     });

@@ -1,4 +1,5 @@
 const form = document.querySelector('#aspiration');
+const senderEmail = document.querySelector('#sender-email');
 const subject = document.querySelector('#subject');
 const idea = document.querySelector('#idea');
 const categoryField = form.querySelector('.topic-field');
@@ -39,6 +40,7 @@ async function checkDelivery() {
 function setSending(sending) {
   sendButton.disabled = sending;
   sendLabel.textContent = sending ? 'Sedang mengirim…' : 'Kirim aspirasi';
+  senderEmail.readOnly = sending;
   subject.readOnly = sending;
   idea.readOnly = sending;
   categoryField.disabled = sending;
@@ -47,6 +49,7 @@ function setSending(sending) {
 for (const field of [subject, idea]) {
   field.addEventListener('input', () => field.setCustomValidity(''));
 }
+senderEmail.addEventListener('input', () => senderEmail.setCustomValidity(''));
 idea.addEventListener('input', updateCount);
 form.addEventListener('input', () => { requestId = undefined; });
 
@@ -56,10 +59,19 @@ form.addEventListener('submit', async (event) => {
   for (const field of [subject, idea]) {
     field.setCustomValidity(field.value.trim() ? '' : 'Isi kolom ini sebelum melanjutkan.');
   }
+  senderEmail.setCustomValidity(
+    /@gmail\.com$/i.test(senderEmail.value.trim()) ? '' : 'Masukkan alamat Gmail yang berakhiran @gmail.com.',
+  );
   if (!form.reportValidity()) return;
 
   requestId ??= crypto.randomUUID();
-  const payload = { id: requestId, title: subject.value, idea: idea.value, category: categories.value };
+  const payload = {
+    id: requestId,
+    senderEmail: senderEmail.value.trim(),
+    title: subject.value,
+    idea: idea.value,
+    category: categories.value,
+  };
   status.textContent = '';
   setSending(true);
 
@@ -91,6 +103,6 @@ form.addEventListener('submit', async (event) => {
 document.querySelector('#restart').addEventListener('click', () => {
   confirmation.hidden = true;
   form.hidden = false;
-  subject.focus();
+  senderEmail.focus();
 });
 checkDelivery();
