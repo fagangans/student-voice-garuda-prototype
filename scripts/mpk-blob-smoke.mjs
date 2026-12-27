@@ -5,7 +5,12 @@ import { store } from '../lib/mpk-store.mjs';
 
 const path = 'build-check/' + randomUUID() + '.json';
 const pathname = 'mpk-editor/' + path;
-const data = (align) => JSON.stringify({ align, text: 'SMA Unggul Garuda Belitung Timur' });
+const data = (align) => JSON.stringify({
+  align,
+  text: 'SMA Unggul Garuda Belitung Timur',
+  // Match a real draft with multiple entries so the download may be compressed.
+  examples: Array.from({ length: 20 }, (_, index) => ({ index, title: randomUUID(), summary: randomUUID(), body: randomUUID() })),
+});
 async function read() {
   const saved = await store.read(path, { forWrite: true });
   assert.ok(saved);
@@ -19,6 +24,7 @@ try {
   assert.equal(right.data.align, 'right');
 
   const download = await get(pathname, { access: 'private', useCache: false });
+  console.log('Download encoding:', download.headers.get('content-encoding') ?? 'identity');
   console.log('Download and storage versions match:', download.blob.etag === right.etag);
   await download.stream.cancel();
 
