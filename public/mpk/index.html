@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel MPK · Student Voice Garuda</title>
+  <link rel="icon" href="/assets/logo-garuda.png">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <link rel="stylesheet" href="/assets/mpk-panel.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell panel-header">
+      <a class="brand" href="/"><img src="/assets/logo-garuda.png" alt="" width="49" height="33"><span><strong>Student Voice</strong><small>Garuda Belitung Timur</small></span></a>
+      <button class="button secondary" id="logout" type="button" hidden>Keluar</button>
+    </div>
+  </header>
+  <main class="shell panel-main">
+    <h1>Panel MPK</h1>
+    <p id="message" role="status">Memuat panel…</p>
+    <section id="access" class="panel-access" hidden>
+      <h2 id="access-title">Masuk sebagai Admin</h2>
+      <form id="access-form">
+        <div id="setup-box" hidden><label for="setup-code">Kode aktivasi</label><input id="setup-code" name="code" autocomplete="off" maxlength="100"></div>
+        <label for="name">Nama pengguna</label><input id="name" name="name" autocomplete="username" required minlength="3" maxlength="24" pattern="[a-zA-Z0-9][a-zA-Z0-9._\-]{2,23}" autocapitalize="none">
+        <label for="password">Kata sandi</label><input id="password" type="password" name="password" autocomplete="current-password" required minlength="12" maxlength="128">
+        <button class="button button-red" type="submit" id="access-submit">Masuk</button>
+      </form>
+    </section>
+
+    <div id="workspace" hidden>
+      <div class="workspace-status"><strong id="username"></strong><span id="online"></span></div>
+      <div class="panel-columns">
+        <aside class="tools" aria-label="Menu editor">
+          <nav aria-label="Halaman yang diedit">
+            <button class="page" type="button" data-page="/" aria-pressed="true">Beranda</button>
+            <button class="page" type="button" data-page="/kabar/" aria-pressed="false">Kabar MPK</button>
+            <button class="page" type="button" data-page="/aspirasi/" aria-pressed="false">Kirim Aspirasi</button>
+            <button class="page" type="button" data-page="/panduan/" aria-pressed="false">Panduan</button>
+          </nav>
+          <button class="button secondary" id="add-story" type="button">Tambah kabar</button>
+          <button class="button button-red" id="publish" type="button">Terbitkan draf</button>
+          <p id="workflow"></p>
+          <details>
+            <summary>Aktivitas Admin</summary>
+            <ol id="history"></ol>
+          </details>
+          <details id="account-tools" hidden>
+            <summary>Akun Admin</summary>
+            <p>Buat akun baru atau masukkan nama pengguna yang sudah ada untuk mengganti kata sandinya.</p>
+            <form id="account-form">
+              <label for="admin-name">Nama pengguna</label><input id="admin-name" name="name" required minlength="3" maxlength="24" pattern="[a-zA-Z0-9][a-zA-Z0-9._\-]{2,23}" autocapitalize="none">
+              <label for="admin-password">Kata sandi awal</label><input id="admin-password" type="password" name="password" autocomplete="new-password" required minlength="12" maxlength="128">
+              <button class="button secondary" type="submit">Simpan akun</button>
+            </form>
+            <ul id="account-list"></ul>
+          </details>
+        </aside>
+        <section aria-label="Tampilan halaman yang diedit">
+          <p class="editor-hint">Klik teks, foto, atau judul kabar pada halaman untuk mengedit.</p>
+          <iframe title="Pratinjau halaman untuk diedit" id="surface" sandbox="allow-same-origin allow-scripts"></iframe>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <div class="dialog-bar"><h2 id="editor-title"></h2><button class="button secondary" type="button" id="close">Tutup</button></div>
+    <form id="edit-form">
+      <div id="fields"></div>
+      <p id="edit-message" role="status"></p>
+      <div class="dialog-bar">
+        <button type="submit" class="button button-red" id="save">Simpan draf</button>
+        <button type="button" class="button secondary" id="delete-story" hidden>Hapus kabar</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="/assets/mpk-panel.js"></script>
+</body>
+</html>

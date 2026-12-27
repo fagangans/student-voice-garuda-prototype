@@ -1,0 +1,32 @@
+.panel-header, .workspace-status, .dialog-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+.panel-header { min-height: 70px; }
+.panel-main { padding-block: 1.5rem 2.5rem; }
+.panel-main h1 { font: 500 clamp(2.4rem, 5vw, 3.5rem)/1.08 Newsreader, Georgia, serif; }
+#message, #online, .editor-hint { color: var(--muted); }
+#message { min-height: 1.5em; margin-block: .4rem .75rem; }
+.panel-access { max-width: 28rem; padding: 1.25rem; border: 1px solid var(--line); border-top: 3px solid var(--deep-red); background: white; }
+.panel-access .button, .tools form .button { margin-top: .85rem; }
+.workspace-status { border-block: 1px solid var(--line); padding: .6rem 0; margin-bottom: 1rem; }
+.panel-columns { display: grid; grid-template-columns: minmax(11rem, 14rem) minmax(0, 1fr); gap: 1rem; }
+.tools { border-right: 1px solid var(--line); padding-right: 1rem; }
+.tools nav, .tools form, #fields { display: grid; }
+.tools > .button { margin-top: .65rem; }
+.tools > p { margin: .6rem 0; color: var(--muted); }
+.page { min-height: 44px; border: 0; border-bottom: 1px solid var(--line); background: transparent; text-align: left; font: inherit; cursor: pointer; }
+.page[aria-pressed="true"] { color: var(--deep-red); border-color: var(--deep-red); font-weight: 600; }
+.secondary { color: var(--deep-red); border-color: var(--line); background: white; }
+#surface { width: 100%; height: max(450px, 70dvh); background: white; border: 1px solid var(--line); }
+.editor-hint { margin-bottom: .45rem; }
+#editor { width: min(38rem, calc(100% - 1.5rem)); max-height: calc(100dvh - 2rem); border: 1px solid var(--line); border-top: 3px solid var(--deep-red); background: var(--paper); color: var(--ink); padding: 1rem; }
+#editor::backdrop { background: #26272380; }
+#fields img { max-height: 12rem; margin-top: .6rem; }
+#fields input[type="checkbox"] { width: auto; min-height: 1rem; }
+#edit-message { min-height: 1.4em; margin-block: .6rem; }
+:is(#message, #edit-message)[data-error="true"] { color: var(--deep-red); font-weight: 600; }
+#history, #account-list { padding-left: 1.2rem; font-size: .9rem; }
+#account-list button { margin-block: .2rem; }
+@media (max-width: 720px) {
+  .panel-columns { grid-template-columns: 1fr; }
+  .tools { border-right: 0; padding-right: 0; }
+  .tools nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .6rem; }
+}
