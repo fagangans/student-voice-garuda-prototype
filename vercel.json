@@ -1,5 +1,5 @@
 {
   "framework": null,
-  "buildCommand": null,
+  "buildCommand": "node scripts/mpk-blob-smoke.mjs",
   "outputDirectory": "public"
 }
